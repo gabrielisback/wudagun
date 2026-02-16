@@ -1,0 +1,86 @@
+<!--pages/game/game.wxml-->
+<view class="container">
+  <!-- 玩家信息区域 -->
+  <view class="players-info">
+    <view class="player {{currentPlayer === 'black' ? 'active' : ''}}">
+      <image class="player-avatar" src="{{creator.avatarUrl || '/images/default-avatar.png'}}" mode="aspectFill"/>
+      <text class="player-name">{{creator.nickname || '玩家1'}}</text>
+      <text class="player-color">黑子(树叶)</text>
+      <text class="piece-count">剩余: {{blackCount}}</text>
+    </view>
+    
+    <view class="game-status">
+      <text class="phase-text">{{phaseText}}</text>
+      <text class="turn-text" wx:if="{{!isSpectator}}">{{turnText}}</text>
+      <text class="spectator-badge" wx:if="{{isSpectator}}">观战中</text>
+      <text class="spectator-count" wx:if="{{spectatorCount > 0}}">{{spectatorCount}}人围观</text>
+    </view>
+    
+    <view class="player {{currentPlayer === 'white' ? 'active' : ''}}">
+      <image class="player-avatar" src="{{joiner.avatarUrl || '/images/default-avatar.png'}}" mode="aspectFill"/>
+      <text class="player-name">{{joiner.nickname || '玩家2'}}</text>
+      <text class="player-color">白子(花生)</text>
+      <text class="piece-count">剩余: {{whiteCount}}</text>
+    </view>
+  </view>
+
+  <!-- 棋盘区域 -->
+  <view class="board-wrapper">
+    <view class="side-avatar left-avatar">
+      <image class="avatar-img" src="/images/关公.png" mode="aspectFill"/>
+      <text class="avatar-name">关公</text>
+    </view>
+    
+    <view class="board-container">
+      <canvas 
+        type="2d" 
+        id="gameCanvas" 
+        class="game-canvas"
+        bindtouchstart="onCanvasTouch"
+      ></canvas>
+      
+      <!-- 被吃掉的棋子显示 -->
+      <view class="captured-pieces" wx:if="{{capturedBlack.length > 0 || capturedWhite.length > 0}}">
+        <view class="captured-row" wx:if="{{capturedBlack.length > 0}}">
+          <text class="captured-label">被吃黑子:</text>
+          <text class="captured-piece" wx:for="{{capturedBlack}}" wx:key="index">🍃</text>
+        </view>
+        <view class="captured-row" wx:if="{{capturedWhite.length > 0}}">
+          <text class="captured-label">被吃白子:</text>
+          <text class="captured-piece" wx:for="{{capturedWhite}}" wx:key="index">🥜</text>
+        </view>
+      </view>
+    </view>
+    
+    <view class="side-avatar right-avatar">
+      <image class="avatar-img" src="/images/秦琼.png" mode="aspectFill"/>
+      <text class="avatar-name">秦琼</text>
+    </view>
+  </view>
+
+  <!-- 消息提示 -->
+  <view class="message-area" wx:if="{{message}}">
+    <text class="message-text">{{message}}</text>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="controls" wx:if="{{!isSpectator}}">
+    <button class="btn btn-secondary" bindtap="undoMove" disabled="{{!canUndo}}">悔棋</button>
+    <button class="btn btn-secondary" bindtap="surrender">认输</button>
+    <button class="btn btn-secondary" bindtap="goBack">退出</button>
+  </view>
+  
+  <view class="spectator-controls" wx:if="{{isSpectator}}">
+    <text class="spectator-tip">您正在围观此对局</text>
+    <button class="btn btn-secondary" bindtap="goBack">退出围观</button>
+  </view>
+
+  <!-- 游戏结束弹窗 -->
+  <view class="modal" wx:if="{{gameOver}}">
+    <view class="modal-content">
+      <text class="modal-title">{{winnerText}}</text>
+      <text class="modal-message">{{gameOverMessage}}</text>
+      <button class="btn btn-primary mt-40" bindtap="goBack">返回首页</button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,223 @@
+/* pages/game/game.wxss */
+.container {
+  min-height: 100vh;
+  padding: 20rpx;
+  box-sizing: border-box;
+}
+
+/* 玩家信息区域 */
+.players-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+  padding: 20rpx;
+  background: #fffef8;
+  border-radius: 16rpx;
+}
+
+.player {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20rpx;
+  border-radius: 12rpx;
+  flex: 1;
+}
+
+.player.active {
+  background: rgba(139, 69, 19, 0.1);
+  border: 2rpx solid #8B4513;
+}
+
+.player-avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  margin-bottom: 10rpx;
+}
+
+.player-name {
+  font-size: 28rpx;
+  color: #4a3728;
+  font-weight: 600;
+}
+
+.player-color {
+  font-size: 24rpx;
+  color: #8b7355;
+  margin-top: 4rpx;
+}
+
+.piece-count {
+  font-size: 24rpx;
+  color: #8B4513;
+  margin-top: 4rpx;
+}
+
+/* 游戏状态 */
+.game-status {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 20rpx;
+}
+
+.phase-text {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #8B4513;
+}
+
+.turn-text {
+  font-size: 24rpx;
+  color: #8b7355;
+  margin-top: 8rpx;
+}
+
+.spectator-badge {
+  font-size: 24rpx;
+  color: #fff;
+  background: #8B4513;
+  padding: 4rpx 16rpx;
+  border-radius: 8rpx;
+  margin-top: 8rpx;
+}
+
+.spectator-count {
+  font-size: 22rpx;
+  color: #8b7355;
+  margin-top: 8rpx;
+}
+
+/* 棋盘区域 */
+.board-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.side-avatar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.avatar-img {
+  width: 180rpx;
+  height: 240rpx;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 12rpx;
+}
+
+.avatar-name {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #4a3728;
+}
+
+.board-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.game-canvas {
+  width: 450rpx;
+  height: 450rpx;
+  background: #deb887;
+  border-radius: 12rpx;
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.15);
+}
+
+/* 被吃棋子 */
+.captured-pieces {
+  margin-top: 20rpx;
+  padding: 16rpx;
+  background: #f5f0e6;
+  border-radius: 12rpx;
+  width: 100%;
+  max-width: 450rpx;
+}
+
+.captured-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8rpx;
+}
+
+.captured-row:last-child {
+  margin-bottom: 0;
+}
+
+.captured-label {
+  font-size: 24rpx;
+  color: #8b7355;
+  margin-right: 16rpx;
+  min-width: 120rpx;
+}
+
+.captured-piece {
+  font-size: 32rpx;
+  margin-right: 8rpx;
+}
+
+/* 消息区域 */
+.message-area {
+  margin-top: 20rpx;
+  padding: 16rpx 32rpx;
+  background: rgba(196, 30, 58, 0.1);
+  border-radius: 12rpx;
+  text-align: center;
+}
+
+.message-text {
+  font-size: 28rpx;
+  color: #c41e3a;
+  font-weight: 500;
+}
+
+/* 控制按钮 */
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 20rpx;
+  margin-top: 30rpx;
+}
+
+.controls .btn {
+  min-width: 160rpx;
+}
+
+.spectator-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 30rpx;
+}
+
+.spectator-tip {
+  font-size: 28rpx;
+  color: #8b7355;
+  margin-bottom: 20rpx;
+}
+
+/* 模态框 */
+.modal-title {
+  font-size: 48rpx;
+  font-weight: bold;
+  text-align: center;
+  color: #4a3728;
+  display: block;
+}
+
+.modal-message {
+  font-size: 32rpx;
+  text-align: center;
+  color: #8b7355;
+  margin-top: 20rpx;
+  display: block;
+}

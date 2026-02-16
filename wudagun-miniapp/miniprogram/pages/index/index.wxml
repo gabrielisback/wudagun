@@ -1,0 +1,62 @@
+<!--pages/index/index.wxml-->
+<view class="container">
+  <view class="header">
+    <text class="title">五大棍棋</text>
+    <text class="subtitle">来将通名</text>
+  </view>
+
+  <view class="menu">
+    <button class="btn btn-primary mb-40" bindtap="createRoom">
+      发起对战
+    </button>
+    
+    <button class="btn btn-secondary mb-40" bindtap="showJoinModal">
+      加入对战
+    </button>
+    
+    <button class="btn btn-secondary" bindtap="goToRules">
+      游戏规则
+    </button>
+  </view>
+
+  <!-- 加入房间模态框 -->
+  <view class="modal" wx:if="{{showJoinModal}}" bindtap="hideJoinModal">
+    <view class="modal-content" catchtap="preventHide">
+      <view class="modal-title">加入对战</view>
+      <input 
+        class="input mt-40" 
+        type="number" 
+        placeholder="请输入6位房间号"
+        maxlength="6"
+        value="{{roomIdInput}}"
+        bindinput="onRoomIdInput"
+      />
+      <button class="btn btn-primary mt-40" bindtap="joinRoom">
+        确认加入
+      </button>
+      <button class="btn btn-secondary mt-20" bindtap="hideJoinModal">
+        取消
+      </button>
+    </view>
+  </view>
+
+  <!-- 创建房间模态框 -->
+  <view class="modal" wx:if="{{showCreateModal}}" bindtap="hideCreateModal">
+    <view class="modal-content" catchtap="preventHide">
+      <view class="modal-title">房间已创建</view>
+      <view class="room-info mt-40">
+        <text class="room-label">房间号：</text>
+        <text class="room-number">{{roomId}}</text>
+      </view>
+      <view class="waiting-text mt-40">
+        等待好友加入...
+      </view>
+      <button class="btn btn-secondary mt-40" open-type="share">
+        邀请好友
+      </button>
+      <button class="btn btn-secondary mt-20" bindtap="cancelCreate">
+        取消
+      </button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,97 @@
+<!--pages/rules/rules.wxml-->
+<view class="container">
+  <view class="title">游戏规则</view>
+
+  <scroll-view class="rules-content" scroll-y>
+    <view class="section">
+      <view class="section-title">一、棋盘与棋子</view>
+      <view class="section-content">
+        <text>棋盘由五横五竖的直线组成，共25个交叉点，落子的位置在直线交叉点上。
+
+棋子分为黑白两色：
+• 先手方执黑（树叶🍃），有13枚棋子
+• 后手方执白（花生🥜），有12枚棋子</text>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-title">二、游戏流程</view>
+      <view class="section-content">
+        <text class="phase-title">1. 放子阶段</text>
+        <text>先手方先行，双方轮流将棋子放在棋盘的空白交叉点上。每次只能放一枚棋子。
+
+放子过程中，如果形成成项，吃对方1个子。被吃掉的子先做特殊标志，等放满棋盘后再拿走。
+
+直到双方将所有棋子放完。</text>
+
+        <text class="phase-title mt-20">2. 逼子阶段</text>
+        <text>放子阶段结束后，如果没办法开始走子，则进入逼子阶段，否则直接进入走子阶段。
+
+逼子阶段：后手方选择一枚敌方棋子（黑棋）移出游戏区域。
+
+逼子后，进入走子阶段。</text>
+
+        <text class="phase-title mt-20">3. 走子阶段</text>
+        <text>由后手方（白棋）先行。双方轮流移动自己的棋子，每次只能沿线移动一格到相邻的空白交叉点。
+
+移动后，如果形成成项，吃对方1个子。
+
+走子过程中被吃掉的子，立即从棋盘上移除。</text>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-title">三、成项规则</view>
+      <view class="section-content">
+        <view class="formation-item">
+          <text class="formation-name">通天</text>
+          <text class="formation-desc">五枚棋子以斜方向连接两角</text>
+        </view>
+        <view class="formation-item">
+          <text class="formation-name">大棍</text>
+          <text class="formation-desc">五枚棋子以纵、横方向连成直线</text>
+        </view>
+        <view class="formation-item">
+          <text class="formation-name">四斜</text>
+          <text class="formation-desc">四枚棋子以斜方向排列，且两端的两颗子都落在边线上</text>
+        </view>
+        <view class="formation-item">
+          <text class="formation-name">三斜</text>
+          <text class="formation-desc">三枚棋子以斜方向排列，且两端的两颗子都落在边线上</text>
+        </view>
+        <view class="formation-item">
+          <text class="formation-name">小方</text>
+          <text class="formation-desc">四枚棋子组成一个紧邻相连的小正方形</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-title">四、吃子规则</view>
+      <view class="section-content">
+        <text>• 任何成项，只吃1个子
+• 成项后，吃子方选择对方未形成成项的棋子吃掉
+• 不可吃掉对方已形成成项的棋子，除非剩余棋子全部成项
+• 吃子时，如果对方只剩下成项的棋子，则由被吃一方指定哪颗子被吃</text>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-title">五、胜负判定</view>
+      <view class="section-content">
+        <text>• 当一方的棋子数量少于或等于2枚时，另一方获胜
+• 当双方都无法形成成项，且无法移动棋子时，判为和棋</text>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-title">六、特殊规则</view>
+      <view class="section-content">
+        <text class="phase-title">来回溜规则</text>
+        <text>如果此方上一次是从A点走到B点，则下一次不能通过从B点走到A点成项。但如果不成项，则可以从B点走到A点。</text>
+      </view>
+    </view>
+  </scroll-view>
+
+  <button class="btn btn-primary back-btn" bindtap="goBack">返回</button>
+</view>

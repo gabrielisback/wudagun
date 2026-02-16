@@ -1,0 +1,82 @@
+/* pages/rules/rules.wxss */
+.container {
+  min-height: 100vh;
+  padding: 20rpx;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+.title {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #4a3728;
+  text-align: center;
+  margin-bottom: 30rpx;
+}
+
+.rules-content {
+  flex: 1;
+  background: #fffef8;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+}
+
+.section {
+  margin-bottom: 40rpx;
+}
+
+.section:last-child {
+  margin-bottom: 0;
+}
+
+.section-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #8B4513;
+  margin-bottom: 20rpx;
+  display: block;
+}
+
+.section-content {
+  font-size: 30rpx;
+  color: #4a3728;
+  line-height: 1.8;
+}
+
+.phase-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #6b4423;
+  display: block;
+  margin-top: 20rpx;
+  margin-bottom: 10rpx;
+}
+
+.formation-item {
+  display: flex;
+  flex-direction: column;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #e8dcc8;
+}
+
+.formation-item:last-child {
+  border-bottom: none;
+}
+
+.formation-name {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #8B4513;
+  margin-bottom: 8rpx;
+}
+
+.formation-desc {
+  font-size: 28rpx;
+  color: #8b7355;
+}
+
+.back-btn {
+  width: 100%;
+}

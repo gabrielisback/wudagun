@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>五大棍棋 - 安丘风</title>
+    <link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>通天</h1>
+            <p class="subtitle">来将通名</p>
+        </header>
+
+        <div class="game-area">
+            <div class="game-info">
+                <div class="player-info black-player">
+                    <div class="player-color black"></div>
+                    <span class="player-name">黑方 (先手)</span>
+                    <span class="piece-count" id="black-count">13</span>
+                </div>
+
+                <div class="game-status">
+                    <div class="phase-indicator" id="phase-indicator">放子阶段</div>
+                    <div class="turn-indicator" id="turn-indicator">黑方回合</div>
+                    <div class="message" id="message"></div>
+                </div>
+
+                <div class="player-info white-player">
+                    <div class="player-color white"></div>
+                    <span class="player-name">白方 (后手)</span>
+                    <span class="piece-count" id="white-count">12</span>
+                </div>
+            </div>
+
+            <div class="board-wrapper">
+                <div class="side-avatar left-avatar">
+                    <img src="关公.png" alt="关公" class="avatar-img">
+                    <div class="avatar-name">关公</div>
+                </div>
+                <div class="board-container">
+                    <canvas id="game-board" width="450" height="450"></canvas>
+                    <div class="captured-pieces" id="captured-pieces">
+                        <div class="captured-black" id="captured-black"></div>
+                        <div class="captured-white" id="captured-white"></div>
+                    </div>
+                </div>
+                <div class="side-avatar right-avatar">
+                    <img src="秦琼.png" alt="秦琼" class="avatar-img">
+                    <div class="avatar-name">秦琼</div>
+                </div>
+            </div>
+
+            <div class="controls">
+                <button id="btn-new-game" class="btn btn-primary">新游戏</button>
+                <button id="btn-rules" class="btn btn-secondary">游戏规则</button>
+                <button id="btn-undo" class="btn btn-secondary" disabled>悔棋</button>
+                <button onclick="location.href='online.html'" class="btn btn-secondary">在线对战</button>
+            </div>
+        </div>
+
+        <div class="rules-modal" id="rules-modal">
+            <div class="rules-content">
+                <h2>游戏规则</h2>
+                <div class="rules-body">
+                    <h3>棋盘与棋子</h3>
+                    <p>5x5纵横线组成的棋盘，共25个棋点。黑方13枚，白方12枚。</p>
+
+                    <h3>游戏流程</h3>
+                    <ol>
+                        <li><strong>放子阶段</strong>：双方依次将棋子放入空棋点，放完所有棋子后进入下一阶段</li>
+                        <li><strong>逼子阶段</strong>：若放子过程中无棋子被吃掉，棋盘被放满，则后手方选择一枚敌方棋子移出</li>
+                        <li><strong>走子阶段</strong>：由后手方开始轮流移动己棋，沿线走一格至空白邻点</li>
+                    </ol>
+
+                    <h3>成项规则（吃子）</h3>
+                    <ul>
+                        <li><strong>通天</strong>：五枚棋子以斜方向连接两角</li>
+                        <li><strong>大棍</strong>：五枚棋子以纵、横方向连成直线</li>
+                        <li><strong>四斜</strong>：四枚棋子以斜方向连接两邻边</li>
+                        <li><strong>三斜</strong>：三枚棋子以斜方向连接两邻边</li>
+                        <li><strong>小方</strong>：四枚棋子组成一个紧邻相连的小正方形</li>
+                    </ul>
+
+                    <h3>胜负判定</h3>
+                    <p>一方只剩下两枚或以下棋子时，另一方获胜。当双方都无法成项时，判为和棋。</p>
+                </div>
+                <button id="btn-close-rules" class="btn btn-primary">关闭</button>
+            </div>
+        </div>
+
+        <div class="game-over-modal" id="game-over-modal">
+            <div class="game-over-content">
+                <h2 id="game-result">游戏结束</h2>
+                <p id="game-result-message"></p>
+                <button id="btn-play-again" class="btn btn-primary">再来一局</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
