@@ -219,12 +219,12 @@
             <div class="card">
                 <h3 style="text-align: center; margin-bottom: 20px;">加入对战</h3>
                 <div class="join-form">
-                    <input 
-                        type="text" 
-                        id="joinRoomId" 
-                        placeholder="输入6位房间号"
-                        maxlength="6"
-                    >
+                    <textarea 
+                        id="joinRoomLink" 
+                        placeholder="粘贴房主分享的链接"
+                        rows="4"
+                        style="padding: 15px; font-size: 0.9rem; border: 2px solid #d4c4a8; border-radius: 8px; resize: none; font-family: monospace;"
+                    ></textarea>
                     <button class="btn btn-primary" onclick="joinRoom()">
                         确认加入
                     </button>
@@ -287,9 +287,31 @@
             <div class="modal-content">
                 <h2 id="gameResult">游戏结束</h2>
                 <p id="gameResultMessage"></p>
-                <button class="btn btn-primary" onclick="backToMenu()" style="margin-top: 20px;">
-                    返回菜单
-                </button>
+                <div style="display: flex; gap: 10px; justify-content: center; margin-top: 20px;">
+                    <button class="btn btn-primary" onclick="requestRematch()">
+                        重开一局
+                    </button>
+                    <button class="btn btn-secondary" onclick="backToMenu()">
+                        返回菜单
+                    </button>
+                </div>
+                <div id="rematchStatus" style="margin-top: 15px; font-size: 0.9rem; color: #666;"></div>
+            </div>
+        </div>
+
+        <!-- 重开确认弹窗 -->
+        <div id="rematchModal" class="modal-overlay hidden">
+            <div class="modal-content">
+                <h2>重开一局</h2>
+                <p id="rematchMessage">对方请求重开一局，是否同意？</p>
+                <div style="display: flex; gap: 10px; justify-content: center; margin-top: 20px;">
+                    <button class="btn btn-primary" onclick="acceptRematch()">
+                        同意
+                    </button>
+                    <button class="btn btn-secondary" onclick="declineRematch()">
+                        拒绝
+                    </button>
+                </div>
             </div>
         </div>
     </div>

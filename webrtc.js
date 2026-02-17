@@ -50,16 +50,16 @@ class WebRTCManager {
             // 创建 offer
             const offer = await this.pc.createOffer();
             await this.pc.setLocalDescription(offer);
-            
-            // 等待 ICE 收集完成
-            await this.waitForIceGathering();
-            
+
+            // 等待 ICE 收集完成（最多3秒）
+            await this.waitForIceGathering(3000);
+
             // 生成房间信息
             const roomInfo = {
                 roomId: this.roomId,
                 offer: this.pc.localDescription
             };
-            
+
             return roomInfo;
         } catch (error) {
             console.error('创建房间失败:', error);
@@ -96,10 +96,10 @@ class WebRTCManager {
             // 创建 answer
             const answer = await this.pc.createAnswer();
             await this.pc.setLocalDescription(answer);
-            
-            // 等待 ICE 收集完成
-            await this.waitForIceGathering();
-            
+
+            // 等待 ICE 收集完成（最多3秒）
+            await this.waitForIceGathering(3000);
+
             return {
                 roomId: this.roomId,
                 answer: this.pc.localDescription
@@ -108,6 +108,77 @@ class WebRTCManager {
             console.error('加入房间失败:', error);
             throw error;
         }
+    }
+
+    /**
+     * 从 localStorage 恢复连接状态并完成连接
+     * 房主创建房间后会保存状态到 localStorage，点击链接B时从中恢复
+     */
+    async restoreFromStorageAndComplete(roomId, answer) {
+        this.isInitiator = true;
+        this.roomId = roomId;
+        
+        try {
+            // 从 localStorage 恢复之前创建的 RTCPeerConnection 状态
+            const savedState = localStorage.getItem(`webrtc_room_${roomId}`);
+            if (!savedState) {
+                throw new Error('房间状态已丢失，请重新创建房间');
+            }
+            
+            const state = JSON.parse(savedState);
+            
+            // 重新创建连接
+            this.pc = new RTCPeerConnection(this.iceServers);
+            
+            // 创建数据通道
+            this.dataChannel = this.pc.createDataChannel('game', {
+                ordered: true
+            });
+            
+            this.setupDataChannel(this.dataChannel);
+            
+            // 监听 ICE 候选
+            this.pc.onicecandidate = (event) => {
+                if (event.candidate) {
+                    console.log('ICE候选:', event.candidate);
+                }
+            };
+            
+            // 恢复之前的 offer
+            await this.pc.setLocalDescription(new RTCSessionDescription(state.offer));
+            
+            // 设置 answer
+            await this.pc.setRemoteDescription(new RTCSessionDescription(answer));
+            
+            // 清理 localStorage
+            localStorage.removeItem(`webrtc_room_${roomId}`);
+            
+        } catch (error) {
+            console.error('恢复连接失败:', error);
+            throw error;
+        }
+    }
+    
+    /**
+     * 保存房间状态到 localStorage
+     */
+    saveRoomState() {
+        if (!this.isInitiator || !this.pc || !this.pc.localDescription) {
+            return;
+        }
+        
+        const state = {
+            roomId: this.roomId,
+            offer: this.pc.localDescription.toJSON(),
+            timestamp: Date.now()
+        };
+        
+        localStorage.setItem(`webrtc_room_${this.roomId}`, JSON.stringify(state));
+        
+        // 设置过期时间（10分钟后自动清理）
+        setTimeout(() => {
+            localStorage.removeItem(`webrtc_room_${this.roomId}`);
+        }, 10 * 60 * 1000);
     }
 
     /**
@@ -163,8 +234,9 @@ class WebRTCManager {
 
     /**
      * 等待 ICE 收集完成
+     * @param {number} timeout 超时时间（毫秒），默认10000
      */
-    waitForIceGathering() {
+    waitForIceGathering(timeout = 10000) {
         return new Promise((resolve) => {
             if (this.pc.iceGatheringState === 'complete') {
                 resolve();
@@ -176,12 +248,12 @@ class WebRTCManager {
                     }
                 };
                 this.pc.addEventListener('icegatheringstatechange', checkState);
-                
-                // 超时处理（10秒）
+
+                // 超时处理
                 setTimeout(() => {
                     this.pc.removeEventListener('icegatheringstatechange', checkState);
                     resolve();
-                }, 10000);
+                }, timeout);
             }
         });
     }
